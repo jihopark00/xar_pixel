@@ -1,0 +1,47 @@
+# xAR Pixel Base Configuration
+# This config file contains only model configuration parameters
+
+model: XARPixel
+
+model_config:
+  # Image and patchification settings
+  img_size: 256
+  patch_size: 1         # Model's internal patch size (usually 1)
+  vae_stride: 16        # PatchifyVAE patch size
+  vae_embed_dim: 768    # 3 * vae_stride^2 = 3 * 16 * 16 = 768
+
+  # Encoder architecture
+  encoder_embed_dim: 768
+  encoder_depth: 8
+  encoder_num_heads: 12
+
+  # Decoder architecture
+  decoder_embed_dim: 768
+  decoder_depth: 8
+  decoder_num_heads: 12
+
+  # Common settings
+  mlp_ratio: 4
+  attn_dropout: 0.0
+  proj_dropout: 0.0
+
+  # xAR specific settings
+  clusters: 4           # Number of AR clusters (2x2 spatial)
+  label_drop_prob: 0.1  # Classifier-free guidance dropout
+
+  # Flow matching settings
+  x_pred: true          # Use x-prediction mode (predict x0, convert to v)
+  t_eps: 0.05           # Minimum time for x-pred denominator clipping
+
+  # Timestep distribution (logit-normal)
+  P_mean: -0.8          # Mean for logit-normal sampling (negative = bias toward low noise)
+  P_std: 0.8            # Std for logit-normal sampling
+
+  # Attention settings
+  qk_norm: true         # QK normalization (recommended for pixel space)
+
+  # Bottleneck embedding (like JiT)
+  bottleneck_dim: 128   # Compress pixel patches before transformer
+
+  # Generation settings
+  num_sampling_steps: 50
